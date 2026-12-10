@@ -1,0 +1,25 @@
+{
+    "id": "1",
+    "name": "Pawn",
+    "movePatterns": [
+        {
+            "pattern": [".x.", "...", "..."],
+            "IsRepeating": false,
+            "RepeatCounter": 0,
+            "isJump": false,
+            "needsClearPath": true
+        },
+        {
+            "patternType": "FirstMoveOnlyPattern",
+            "pattern": [".x.", "...", "...", "...", "..."],
+            "IsRepeating": false,
+            "RepeatCounter": 0,
+            "isJump": false,
+            "needsClearPath": true
+        }
+    ],
+    "imageUrl": "pawn.img",
+    "promotesTo": [
+        "3"
+    ]
+}

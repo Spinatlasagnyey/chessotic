@@ -1,0 +1,14 @@
+{
+    "id": "4",
+    "name": "Rook",
+    "movePatterns": [
+        {
+            "pattern": [".x.", "xxx", ".x."],
+            "IsRepeating": true,
+            "RepeatCounter": 0,
+            "isJump": false,
+            "needsClearPath": true
+        }
+    ],
+    "imageUrl": "rook.img"
+}

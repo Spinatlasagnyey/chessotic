@@ -1,0 +1,14 @@
+{
+    "id": "5",
+    "name": "Queen",
+    "movePatterns": [
+        {
+            "pattern": ["xxx", "x.x", "xxx"],
+            "IsRepeating": true,
+            "RepeatCounter": 0,
+            "isJump": false,
+            "needsClearPath": true
+        }
+    ],
+    "imageUrl": "queen.img"
+}

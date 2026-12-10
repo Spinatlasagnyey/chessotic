@@ -1,0 +1,14 @@
+{
+    "id": "6",
+    "name": "King",
+    "movePatterns": [
+        {
+            "pattern": ["xxx", "x.x", "xxx"],
+            "IsRepeating": false,
+            "RepeatCounter": 0,
+            "isJump": false,
+            "needsClearPath": true
+        }
+    ],
+    "imageUrl": "king.img"
+}

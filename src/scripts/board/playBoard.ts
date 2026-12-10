@@ -1,4 +1,4 @@
-import { Piece } from './piece.svelte';
+import { Piece } from '../pieces/piece.svelte';
 import {Tile} from '../tile';
 import { MoveValidator } from '../moving/moveValidator';
 import type { Square } from '../square';
@@ -7,6 +7,8 @@ import { GameConfig } from '../configs/gameConfig';
 import { Move } from '../moving/move';
 
 export class PlayBoard {
+    //still need some sort of Object to save the move history, maybe a MoveHistory class that saves the moves and can undo them4
+    moveNumber: number = 0 //temp
     pieces: Piece[]
     capturedPieces: Piece[] = []
     tiles: (Tile | undefined)[][]
@@ -56,7 +58,25 @@ export class PlayBoard {
             this.capturedPieces.push(capturedPiece)
         }
         toTile.placePiece(piece)
+        piece.hasMoved = true
+        if (toTile.isPromotionTile && piece.type.promotesTo.length > 0) {
+            piece.promoteTo(piece.type.promotesTo[0]) // Here I still need to implement a way to choose which piece to promote to---------------------------------------
+            console.log(`Piece with id ${piece.id} has reached a promotion tile at (${toSquare.x}, ${toSquare.y}).`)
+        }
         console.log(`Moved piece with id ${piece.id} from (${fromSquare.x}, ${fromSquare.y}) to (${toSquare.x}, ${toSquare.y}).`)
+        this.moveNumber++
+    }
+
+    takePiece(piece: Piece) {
+        const piecePosition = piece.position ?? { x: undefined, y: undefined }
+        if (piecePosition.x !== undefined || piecePosition.y !== undefined) {
+            const tile = this.tiles[piecePosition.x][piecePosition.y]
+            if (tile) {
+                tile.takePiece()
+                this.capturedPieces.push(piece)
+                console.log(`Piece with id ${piece.id} has been taken.`)
+            }
+        }
     }
 
     isTileFree(square: Square): boolean {
@@ -65,6 +85,11 @@ export class PlayBoard {
 
     doesTileExist(square: Square): boolean {
         return this.tiles[square.x] !== undefined && this.tiles[square.x][square.y] !== undefined
+    }
+
+    getTargetPieces(): Piece[] {
+        //console.log(`Getting target pieces: ${this.pieces.filter(piece => piece.type.isTargetPiece).map(piece => piece.id).join(', ')}`)
+        return this.pieces.filter(piece => piece.type.isTargetPiece)
     }
 
     loadFromBoardConfig(boardConfig: BoardConfig) {

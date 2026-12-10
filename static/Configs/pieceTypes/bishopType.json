@@ -1,0 +1,14 @@
+{
+    "id": "3",
+    "name": "Bishop",
+    "movePatterns": [
+        {
+        "pattern": ["x.x", "...", "x.x"],
+        "IsRepeating": true,
+        "RepeatCounter": 0,
+        "isJump": false,
+        "needsClearPath": true
+        }
+    ],
+    "imageUrl": "bishop.img"
+}

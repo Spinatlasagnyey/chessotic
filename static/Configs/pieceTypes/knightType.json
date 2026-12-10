@@ -1,0 +1,14 @@
+{
+    "id": "2",
+    "name": "Knight",
+    "movePatterns": [
+        {
+            "pattern": [".x.x.", "x...x", ".....", "x...x", ".x.x."],
+            "IsRepeating": false,
+            "RepeatCounter": 0,
+            "isJump": true,
+            "needsClearPath": false
+        }
+    ],
+    "imageUrl": "knight.img"
+}

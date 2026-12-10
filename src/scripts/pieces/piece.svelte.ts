@@ -1,5 +1,6 @@
 import type { MovePattern } from "../moving/movePattern";
 import type { Square } from "../square";
+import { PieceType } from "./pieceType";
 
 export type PieceStatus = {
 	[key: string]: boolean
@@ -7,26 +8,32 @@ export type PieceStatus = {
 
 export class Piece {
 	id: string
-	type: string
+	type: PieceType
 	position = $state<Square | null>(null)
 	team: number
     patterns: MovePattern[] //This is a copy of the move patterns from the piece type, but can be modified for this specific piece instance
+	isTargetPiece: boolean = false
 	status: PieceStatus
+	hasBeenTaken = $state<boolean>(false)
+	hasBeenPromoted = $state<boolean>(false)
+	hasMoved = $state<boolean>(false)
 
 	constructor(opts: {
 		id?: string
-		type: string
+		type: PieceType
 		position?: Square | null
 		team: number
 		status?: PieceStatus
 		patterns?: MovePattern[]
+		isTargetPiece?: boolean
 	}) {
 		this.id = opts.id ?? cryptoRandomId()
 		this.type = opts.type
 		this.team = opts.team
 		this.position = opts.position ?? null
 		this.status = opts.status ?? {}
-		this.patterns = opts.patterns ?? []
+		this.patterns = opts.patterns ?? this.type.movePatterns.map(copyMovePattern)
+		this.isTargetPiece = opts.isTargetPiece ?? false
 	}
 
 	placeAt(square: Square) {
@@ -37,6 +44,17 @@ export class Piece {
 		this.position = null
 	}
 
+	take() {
+		this.hasBeenTaken = true
+		this.position = null
+	}
+
+	promoteTo(newType: PieceType) {
+		this.type = newType
+		this.patterns = newType.movePatterns.map(copyMovePattern)
+		this.hasBeenPromoted = true
+	}
+
 	setStatus(key: string, value: boolean) {
 		this.status[key] = value
 	}
@@ -44,6 +62,12 @@ export class Piece {
 	clearStatus(key: string) {
 		delete this.status[key]
 	}
+}
+
+function copyMovePattern(pattern: MovePattern): MovePattern {
+	const copiedPattern = Object.assign(Object.create(Object.getPrototypeOf(pattern)), pattern)
+	copiedPattern.isEnPassantableBy = [...pattern.isEnPassantableBy]
+	return copiedPattern
 }
 
 function cryptoRandomId() {

@@ -1,0 +1,11 @@
+handle promotion properly
+handle teams
+load configs
+castling
+
+Add saccing pieces for better ones
+
+
+should work
+king pieces SEEMS TO WORK NOW
+en passant CHECK THIS AGAIN DIDN WORK APPARENTLY

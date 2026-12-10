@@ -1,7 +1,7 @@
 <script lang="ts">
 	import '../layout.css';
 	import { TestLoad } from '../../scripts/testLoader';
-	import type Piece from '../../scripts/board/piece.svelte';
+	import type Piece from '../../scripts/pieces/piece.svelte';
 
 	let board = $state(TestLoad());
 	let selectedTile: { x: number; y: number } | null = $state(null);
@@ -13,7 +13,7 @@
 	// 	board.tiles[x][y]?.effects.push(effect);
 	// }
 	function pieceSrc(piece: Piece): string {
-		return `/pieces/${piece.type}.img`;
+		return `/pieces/${piece.type.name}.img`;
 	}
 </script>
 
@@ -56,7 +56,7 @@
 					{#if piece.position !== null}
 					<img
 						src={pieceSrc(piece)}
-						alt="{piece.team} {piece.type}"
+						alt="{piece.team} {piece.type.name}"
 						class="absolute select-none object-contain p-[1%] transition-[left,top] duration-300"
 						style="
 							left: {(piece.position.x / board.boardSize.width) * 100}%;
@@ -80,7 +80,7 @@
 					const x = Math.floor(((e.clientX - rect.left) / rect.width) * board.boardSize.width);
 					const y = Math.floor(((e.clientY - rect.top) / rect.height) * board.boardSize.height);
 					console.log('Klick auf', x + 1, y + 1);
-					if (selectedTile) {
+					if (selectedTile && board.tiles[selectedTile.x]?.[selectedTile.y]?.piece) {
 						//board.tiles[selectedTile.x][selectedTile.y].effects.push('highlight');
 						try {
 							let tile = board.tiles[selectedTile.x][selectedTile.y];
