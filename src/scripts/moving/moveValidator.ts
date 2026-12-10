@@ -88,7 +88,8 @@ export class MoveValidator {
         }
 
         // check if the move is a valid en passant
-        if (this.madeEnPassantableMove && this.previousEnPassantMove && this.previousEnPassantMove.activeEnPassantSquare && this.previousEnPassantMove.activeEnPassantPiece) {
+        if (this.previousEnPassantMove && this.previousEnPassantMove.activeEnPassantSquare && this.previousEnPassantMove.activeEnPassantPiece) {
+            // console.log(`Checking for en passant: toTile (${toTile.x}, ${toTile.y}), activeEnPassantSquare (${this.previousEnPassantMove.activeEnPassantSquare.x}, ${this.previousEnPassantMove.activeEnPassantSquare.y}), activeEnPassantPiece id ${this.previousEnPassantMove.activeEnPassantPiece.id}`)
             if (toTile.x === this.previousEnPassantMove.activeEnPassantSquare.x && toTile.y === this.previousEnPassantMove.activeEnPassantSquare.y 
                 && this.previousEnPassantMove.enPassantableBy?.includes(piece.type)
                 && this.previousEnPassantMove.activeEnPassantPiece.team !== piece.team
@@ -239,7 +240,7 @@ export class MoveValidator {
 
     private wasEnPassantableMoveMade(pattern: MovePattern, move: Move): boolean {
         if (pattern.isEnPassantableBy && pattern.isEnPassantableBy.length > 0) {
-            this.currentEnPassantMove.activeEnPassantSquare = { x: Math.floor((move.to.x + move.from.x) / 2), y: Math.floor((move.to.y - move.from.y) / 2) }
+            this.currentEnPassantMove.activeEnPassantSquare = { x: Math.floor((move.to.x + move.from.x) / 2), y: Math.floor((move.to.y + move.from.y) / 2) }
             this.currentEnPassantMove.activeEnPassantPiece = this.board.tiles[move.from.x]?.[move.from.y]?.piece ?? null
             this.currentEnPassantMove.enPassantableBy = pattern.isEnPassantableBy
             this.madeEnPassantableMove = true
